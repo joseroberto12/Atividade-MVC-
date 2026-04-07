@@ -1,0 +1,34 @@
+<h1>Veículos</h1>
+
+<% if (editVehicle) { %>
+    <h2>Editar veículo</h2>
+    <form method="POST" action="/vehicles/update/<%= editVehicle.id %>">
+        <input name="brand" placeholder="Marca" value="<%= editVehicle.brand %>">
+        <input name="model" placeholder="Modelo" value="<%= editVehicle.model %>">
+        <input name="year" placeholder="Ano" value="<%= editVehicle.year %>">
+        <button>Salvar</button>
+    </form>
+<% } %>
+
+<h2>Cadastrar veículo</h2>
+<form method="POST" action="/vehicles">
+    <input name="brand" placeholder="Marca">
+    <input name="model" placeholder="Modelo">
+    <input name="year" placeholder="Ano">
+    <button>Cadastrar</button>
+</form>
+
+<ul>
+    <% vehicles.forEach(v=> { %>
+        <li>
+            <%= v.brand %> - <%= v.model %> - <%= v.year %>
+            <a href="/vehicles/edit/<%= v.id %>">Editar</a>
+            <form method="POST" action="/vehicles/delete/<%= v.id %>">
+                <button>Deletar</button>
+            </form>
+        </li>
+        <% }) %>
+
+</ul>
+
+<a href="/orders">Pedidos</a>

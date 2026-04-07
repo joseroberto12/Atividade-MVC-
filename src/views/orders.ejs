@@ -1,0 +1,37 @@
+<h1>Pedidos</h1>
+
+<% if (error) { %>
+    <p style="color: red;">
+        <%= error %>
+    </p>
+    <% } %>
+
+        <% if (success) { %>
+            <p style="color: green;">
+                <%= success %>
+            </p>
+            <% } %>
+
+                <form method="POST" action="/orders">
+                    <select name="clientId">
+                        <% clients.forEach(c=> { %>
+                            <option value="<%= c.id %>">
+                                <%= c.name %>
+                            </option>
+                            <% }) %>
+                    </select>
+                    <select name="vehicleId">
+                        <% vehicles.filter(v=> v.available).forEach(v => { %> <option value="<%= v.id %>">
+                                <%= v.brand %> - <%= v.model %> - <%= v.year %>
+                            </option>
+                            <% }) %>
+                    </select>
+                    <button>Criar Pedido</button>
+                </form>
+                <ul>
+                    <% orders.forEach(o=> { %>
+                        <li>
+                            Pedido <%= o.id %> - Cliente: <%= o.clientName %> - Veículo: <%= o.vehicleName %>
+                        </li>
+                        <% }) %>
+                </ul>
